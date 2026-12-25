@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where did the stars go?</title>
+  <meta name="description" content="Compare the stars people see from 221 cities with a truly dark sky, using 15 years of real reports.">
+  <meta property="og:title" content="Where did the stars go?">
+  <meta property="og:description" content="Compare the stars people see from 221 cities with a truly dark sky, using 15 years of real reports.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaustubhk28.github.io/where-did-the-stars-go/">
+  <meta property="og:image" content="https://kaustubhk28.github.io/where-did-the-stars-go/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Where did the stars go?</h1>
+    <p class="lead">This is tonight’s sky over <label><span class="hidden">City</span><select id="city"></select></label>. Drag the line to compare what people there see with a truly dark sky.</p>
+  </header>
+
+  <main>
+    <section id="sky" aria-label="The sky from a city beside a dark sky">
+      <canvas></canvas>
+      <p class="count" id="here"></p>
+      <p class="count" id="dark"></p>
+      <input type="range" id="split" min="0" max="100" step="0.5" value="50" aria-label="Move the line between the city’s sky and a dark sky">
+      <span id="grip" aria-hidden="true"></span>
+    </section>
+    <div class="wrap below">
+      <div id="rings" role="group" aria-label="How far from the city"></div>
+      <p class="note" id="about"></p>
+      <p id="tonight" aria-live="polite" hidden></p>
+    </div>
+
+    <section class="wrap" aria-labelledby="t-story">
+      <h2 id="t-story">How I fell for the night sky</h2>
+      <ol id="story">
+        <li>
+          <img src="images/planet.svg" width="120" height="120" alt="">
+          <div><h3>A night in Vangani</h3><p class="when">When I was a kid</p><p>My parents took me, my siblings and a friend to watch the stars all night near Badlapur. I saw planets through a telescope and was mesmerized.</p></div>
+        </li>
+        <li>
+          <img src="images/orion.svg" width="120" height="120" alt="">
+          <div><h3>My first constellations</h3><p class="when">A few years later</p><p>My sister-in-law taught me constellations in our village, Indapur, in Raigad. It brought that night back, and I started learning more.</p></div>
+        </li>
+        <li>
+          <img src="images/milkyway.svg" width="120" height="120" alt="">
+          <div><h3>The Milky Way</h3><p class="when">A few years after that</p><p>Back in Indapur, I went looking for it with my brother. I hadn’t seen anything that beautiful in a long time.</p></div>
+        </li>
+        <li>
+          <img src="images/trails.svg" width="120" height="120" alt="">
+          <div><h3>Star trails and patience</h3><p class="when">During Covid</p><p>I got into photography and started capturing the moon, star trails and timelapses. An intervalometer takes shot after shot while you wait. It’s a lot of fun, and it takes a lot of patience.</p></div>
+        </li>
+        <li>
+          <img src="images/lightpainting.svg" width="120" height="120" alt="">
+          <div><h3>Light painting</h3><p class="when">Also during Covid</p><p>Keep the shutter open in the dark, move a light around, and the camera records the path it takes. You get to draw in the air.</p></div>
+        </li>
+        <li>
+          <img src="images/conjunction.svg" width="120" height="120" alt="">
+          <div><h3>Jupiter meets Saturn</h3><p class="when">December 2020</p><p>A friend and I set up a telescope on top of our building’s water tank to watch the two planets almost touch.</p></div>
+        </li>
+        <li>
+          <img src="images/camping.svg" width="120" height="120" alt="">
+          <div><h3>Sleeping under the stars</h3><p class="when">Before I moved to the US</p><p>My brother and I spent a night out under the sky, taking photos of it. It’s one of my core memories.</p></div>
+        </li>
+        <li>
+          <img src="images/eclipse.svg" width="120" height="120" alt="">
+          <div><h3>The solar eclipse</h3><p class="when">April 2024</p><p>I watched it from Northeastern’s campus with my wife and a few friends. The Moon covered about 93% of the Sun. I’ll never forget it.</p></div>
+        </li>
+        <li>
+          <img src="images/aurora.svg" width="120" height="120" alt="">
+          <div><h3>Northern lights</h3><p class="when">Near Boston, 2025</p><p>I got to see the aurora without going anywhere near the Arctic. It rarely reaches that far south.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="t-mine">
+      <h2 id="t-mine">The three skies I’ve lived under</h2>
+      <p>I’ve wanted to see more of the night sky ever since, but I’ve lived in three bright cities. This is how much of it people see in each one.</p>
+      <ol id="mine">
+        <li><canvas></canvas><h3>Mumbai</h3><p>Where I got hooked on data.</p></li>
+        <li><canvas></canvas><h3>Boston</h3><p>Where I did my master’s.</p></li>
+        <li><canvas></canvas><h3>Philadelphia</h3><p>Home now, with the fewest stars of the three.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="t-change">
+      <h2 id="t-change">Are they really disappearing?</h2>
+      <div class="split">
+        <div>
+          <p>Since 2006, volunteers for <a href="https://globeatnight.org/">Globe at Night</a> have gone outside, looked up and reported the faintest stars they could see. In the same places, they now report far fewer than in 2011.</p>
+          <p>In 2023, scientists used these reports to estimate that the night sky gets <a href="https://www.nsf.gov/news/stars-disappear-our-eyes-light-pollution-citizen-scientists">9.6% brighter every year</a>.</p>
+          <p>But some volunteers also carry a light meter. Split the reports by who had one, and the picture changes.</p>
+          <div id="view" role="group" aria-label="What the chart shows">
+            <button type="button" data-view="all" aria-pressed="true">Everyone</button>
+            <button type="button" data-view="split" aria-pressed="false">Split by light meter</button>
+          </div>
+        </div>
+        <figure>
+          <figcaption><strong>Faintest star people report</strong><span>Compared with 2011–13, in the same places. One point lower means about a third as many stars.</span></figcaption>
+          <div id="chart"></div>
+          <p class="note" id="reading" aria-live="polite"></p>
+        </figure>
+      </div>
+      <div id="why" hidden>
+        <h3>So what’s going on?</h3>
+        <ul>
+          <li><strong>It could be the lights.</strong> LED streetlights are bluer, and at night our eyes notice blue light more than many instruments do. But that doesn’t explain why people carrying a meter still see as many stars as before.</li>
+          <li><strong>It could be the volunteers.</strong> The big fall came in 2020, when the number of reports nearly tripled. New people may count differently, or look up from brighter spots.</li>
+          <li><strong>It could be the meter.</strong> Seeing a reading first might change what someone writes down.</li>
+        </ul>
+        <p>These reports alone can’t tell you how much of the fall is the sky and how much is the people looking at it.</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="t-fix">
+      <h2 id="t-fix">What I had to fix first</h2>
+      <dl>
+        <div><dt>Clocks that ran backwards</dt><dd id="fix-clock"></dd></div>
+        <div><dt>Stars in daylight</dt><dd id="fix-day"></dd></div>
+        <div><dt>Different places every year</dt><dd>One year has more reports from cities, the next from the countryside, and a plain average mixes that up with real change. So I only compare each place with itself.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap" aria-labelledby="t-help">
+      <h2 id="t-help">Add your own sky</h2>
+      <p id="help"></p>
+      <p><a class="button" href="https://globeatnight.org/webapp/">Report what you see</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Made by <a href="https://kaustubhk28.github.io/">Kaustubh Sunil Khedekar</a>. <a href="https://github.com/Kaustubhk28/where-did-the-stars-go">See the code</a>.</p>
+    <p>Star reports from <a href="https://globeatnight.org/maps-data/">Globe at Night</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), cleaned and averaged. City names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Star positions from <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>. Cloud forecast from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</p>
+  </footer>
+</body>
+</html>
